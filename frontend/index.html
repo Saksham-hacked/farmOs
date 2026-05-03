@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmEnergyOS — Smart Farm Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-brand">
+    <div class="header-icon">⚡</div>
+    <div>
+      <div class="header-title">FarmEnergyOS</div>
+      <div class="header-sub">AgriVolt AI — Powered by Gemini</div>
+    </div>
+  </div>
+  <div class="live-badge">
+    <div class="live-dot"></div>
+    Live
+  </div>
+</header>
+
+<!-- ── MAIN ───────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card" id="card-voltage">
+      <div class="stat-label">Grid Voltage</div>
+      <div class="stat-value" id="val-voltage">—</div>
+      <div class="stat-unit">Volts</div>
+      <div class="stat-badge" id="badge-voltage">—</div>
+    </div>
+    <div class="stat-card" id="card-pumps">
+      <div class="stat-label">Active Pumps</div>
+      <div class="stat-value" id="val-pumps">—</div>
+      <div class="stat-unit">of 4</div>
+      <div class="stat-badge" id="badge-pumps">—</div>
+    </div>
+    <div class="stat-card" id="card-moisture">
+      <div class="stat-label">Soil Moisture</div>
+      <div class="stat-value" id="val-moisture">—</div>
+      <div class="stat-unit">Percent</div>
+      <div class="stat-badge" id="badge-moisture">—</div>
+    </div>
+    <div class="stat-card" id="card-temp">
+      <div class="stat-label">Temperature</div>
+      <div class="stat-value" id="val-temp">—</div>
+      <div class="stat-unit">°C</div>
+      <div class="stat-badge" id="badge-temp">—</div>
+    </div>
+    <div class="stat-card" id="card-load">
+      <div class="stat-label">Transformer Load</div>
+      <div class="stat-value" id="val-load">—</div>
+      <div class="stat-unit">Percent</div>
+      <div class="stat-badge" id="badge-load">—</div>
+    </div>
+    <div class="stat-card" id="card-cost">
+      <div class="stat-label">Cost Saved Today</div>
+      <div class="stat-value" id="val-cost">—</div>
+      <div class="stat-unit">₹</div>
+      <div class="stat-badge" id="badge-cost">Good</div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN -->
+  <div class="two-col">
+
+    <!-- LEFT: Pumps + Transformer -->
+    <div>
+      <div class="panel">
+        <div class="section-head">🔧 Pump Status <span>|</span> Zones</div>
+        <div class="pump-grid" id="pump-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Transformer -->
+        <div class="transformer-section">
+          <div class="section-head">⚡ Transformer Load Balancer</div>
+
+          <div class="xfmr-bar-track">
+            <div class="xfmr-bar-fill" id="xfmr-bar" style="width:0%">
+              <span class="xfmr-bar-label" id="xfmr-pct">0%</span>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <span class="slider-label">Manual Override:</span>
+            <input type="range" id="xfmr-slider" min="0" max="100" value="62" />
+            <span class="slider-label" id="slider-val">62%</span>
+          </div>
+
+          <div class="ai-decision-box" id="ai-decision">
+            Adjust the slider to simulate load — AI will respond automatically.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Chat -->
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div class="chat-header-icon">🧠</div>
+        <div class="chat-header-title">AI Farm Assistant</div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <div class="quick-actions">
+        <button class="quick-btn" onclick="quickFill('Should I irrigate now?')">💧 Should I irrigate now?</button>
+        <button class="quick-btn" onclick="quickFill('Cheapest pump window today?')">⏱ Cheapest pump window today?</button>
+        <button class="quick-btn" onclick="quickFill('Is transformer safe to run all pumps?')">⚡ Is transformer safe to run all pumps?</button>
+      </div>
+
+      <div class="chat-input-area">
+        <input
+          class="chat-input"
+          id="chat-input"
+          type="text"
+          placeholder="Ask your AI farm assistant..."
+          onkeydown="if(event.key==='Enter') sendChat()"
+        />
+        <button class="send-btn" id="send-btn" onclick="sendChat()">SEND</button>
+      </div>
+    </div>
+
+  </div><!-- end two-col -->
+
+  <!-- SCHEDULE SECTION -->
+  <div class="schedule-section">
+    <div class="section-head">📅 AI Irrigation Schedule <span>|</span> 24-Hour Plan</div>
+    <button class="gen-btn" id="gen-btn" onclick="generateSchedule()">
+      <span id="gen-icon">🌱</span> Generate Today's AI Schedule
+    </button>
+
+    <div class="schedule-grid-wrap" id="schedule-wrap" style="display:none">
+      <div class="schedule-grid" id="schedule-grid"></div>
+      <div class="schedule-hours" id="schedule-hours"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-hour" id="tip-hour"></div>
+  <div class="tooltip-pumps" id="tip-pumps"></div>
+  <div class="tooltip-reason" id="tip-reason"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
